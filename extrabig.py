@@ -243,7 +243,6 @@ class bbignum:
             if L==0:
                 h=0
                 break
-            # 1) make value as big as possible
             if h==0:
                 while L>0 and v<maxlog:
                     v=10.0**v
@@ -259,13 +258,11 @@ class bbignum:
             if L==0:
                 h=0
                 break
-            # 2) make hyperop as small as possible
             if h>=1 and L==1 and v<=1e100:
                 k=int(math.floor(v))
                 f=v-k
                 L, v, h=k, 10.0**f, h-1
                 continue
-            # 3) layer too large -> next hyperoperation
             if L>maxlayer:
                 v, L, h=float(L), 1, h+1
                 continue
