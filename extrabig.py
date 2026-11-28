@@ -1,6 +1,7 @@
+#float limit: 1.79e308
 #arbitrary precision integers limit: 1e1000
 #bignum limit: F1e1000
-#bbignum limit: 10{1e1000+1}1.79e308
+#bbignum limit: 10{1e1000+1}1e10
 
 
 
