@@ -7,7 +7,7 @@
 
 
 
-import math
+import math, time
 maxlog=1024*math.log10(2)-1e-13
 maxlayer=int(1e10)
 lim=10.0**maxlog
@@ -258,7 +258,7 @@ class bbignum:
             if L==0:
                 h=0
                 break
-            if h>=1 and L==1 and v<=1e100:
+            if h>=1 and L==1 and v<maxlayer+1:
                 k=int(math.floor(v))
                 f=v-k
                 L, v, h=k, 10.0**f, h-1
@@ -601,4 +601,3 @@ def tenhyper(n, b):
         x=invf(n, x)
         m+=1
     return x
-print(bbignum(1, 1, 7, 1), bbignum(1, 1, 7, 1).hyper(1, bbignum(1, 1, 7, 1)))
