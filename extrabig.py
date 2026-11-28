@@ -533,19 +533,17 @@ class bbignum:
         groups=[[h, L]]
         while groups:
             gh, c=groups[-1]
-            if gh>0 and v<5:
+            if gh>0 and v<superexplimit:
                 groups[-1][1]-=1
                 if groups[-1][1]==0:
                     groups.pop()
                 k=int(v)
-                if k>0:
-                    groups.append([gh-1, k])
+                if k>0: groups.append([gh-1, k])
                 v=10.0**(v-k)
-            elif gh==0 and c>1 and (v<5 or (c==2 and v<superexplimit)):
+            elif gh==0 and ((c>1 and v<superexplimit) or (c==1 and v<explimit)):
                 groups[-1][1]-=1
                 v=10.0**v
-            else:
-                break
+            else: break
         tail=f"{v:.{rounding}f}"
         if groups and groups[-1][1]==1 and groups[-1][0]<=21:
             gh=groups.pop()[0]
@@ -554,7 +552,9 @@ class bbignum:
             if round(x, rounding)>=10:
                 x, y=1.0, y+1
             tail=f"{x:.{rounding}f}{op(gh)}{y}"
-        return sgn+"".join(op(g)*c for g, c in groups)+tail
+        if len(groups)==0: return tail
+        if groups[-1][1]>1 or groups[-1][0]>21: return sgn+"".join(op(g)*c for g, c in groups)+tail
+        return sgn+"".join(op(g)*c for g, c in groups[:-1])+f"{10.0**(v-int(v)):.{rounding}f}{op(groups[-1][0])}{int(v)}"
     def __str__(self):
         return self.__repr__()
 bbzero=bbignum(0)
