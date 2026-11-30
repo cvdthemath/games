@@ -208,8 +208,8 @@ class bbignum:
         h=0
         if len(args)==1:
             x=args[0]
-            if isinstance(x, bbignum):
-                s, L, v, h=x.sign, x.layer, x.value, x.hyperop
+            if isinstance(x, bbignum): s, L, v, h=x.sign, x.layer, x.value, x.hyperop
+            elif isinstance(x, bignum): s, L, v, h=x.sign, x.layer, x.value, 0
             else:
                 try:
                     L=0
@@ -525,10 +525,8 @@ class bbignum:
             v=float(invf(h, bbignum(v)))
             L+=1
         if L>=5:
-            if L>=10**explimit:
-                return f"{sgn}{op(h+1)}{_fmt_int(L, rounding)}"
-            if h+1<=21:
-                return f"{sgn}{v:.{rounding}f}{op(h+1)}{L}"
+            if L>=10**(explimit if self<bbignum(1e7) else superexplimit): return f"{sgn}{op(h+1)}{_fmt_int(L, rounding)}"
+            if h+1<=21: return f"{sgn}{v:.{rounding}f}{op(h+1)}{L}"
             return f"{sgn}{op(h+1)}{L+math.log10(v):.{rounding}f}"
         groups=[[h, L]]
         while groups:
@@ -555,8 +553,7 @@ class bbignum:
         if len(groups)==0: return tail
         if groups[-1][1]>1 or groups[-1][0]>21: return sgn+"".join(op(g)*c for g, c in groups)+tail
         return sgn+"".join(op(g)*c for g, c in groups[:-1])+f"{10.0**(v-int(v)):.{rounding}f}{op(groups[-1][0])}{int(v)}"
-    def __str__(self):
-        return self.__repr__()
+    def __str__(self): return self.__repr__()
 bbzero=bbignum(0)
 bbone=bbignum(1)
 bbten=bbignum(10)
