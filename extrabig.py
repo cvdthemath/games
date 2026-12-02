@@ -15,6 +15,11 @@ floatinf=float("inf")
 class bignum:
     def __init__(self, *args):
         if len(args)==1:
+            if isinstance(args[0], bignum):
+                self.sign=args[0].sign
+                self.layer=args[0].layer
+                self.value=args[0].value
+                return
             try:
                 self.layer=0
                 self.value=float(abs(args[0]))
@@ -550,9 +555,7 @@ class bbignum:
             if round(x, rounding)>=10:
                 x, y=1.0, y+1
             tail=f"{x:.{rounding}f}{op(gh)}{y}"
-        if len(groups)==0: return tail
-        if groups[-1][1]>1 or groups[-1][0]>21: return sgn+"".join(op(g)*c for g, c in groups)+tail
-        return sgn+"".join(op(g)*c for g, c in groups[:-1])+f"{10.0**(v-int(v)):.{rounding}f}{op(groups[-1][0])}{int(v)}"
+        return sgn+"".join(op(g)*c for g, c in groups)+tail
     def __str__(self): return self.__repr__()
 bbzero=bbignum(0)
 bbone=bbignum(1)
